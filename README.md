@@ -97,7 +97,7 @@ X:\AntigravityPortable\
 
 ## Step 2: Files Copy Process (Step-by-Step)
 
-Apne main computer se 3 zaroori cheezein external drive me copy karni hain:
+Apne main computer se 4 zaroori cheezein external drive me copy karni hain:
 
 ### A. Memory & Brain (Sabse Important)
 
@@ -122,7 +122,19 @@ Antigravity ka installed folder copy karein taaki kisi aur PC par install na kar
 | :--- | :--- | :--- |
 | **Antigravity App** | `C:\Users\<username>\AppData\Local\Programs\Antigravity` | `X:\AntigravityPortable\app\` |
 
-### C. Aapke Coding Projects
+### C. Login & Session Tokens (AppData)
+
+Naye PC par bar-bar login karne se bachne ke liye session state copy karein:
+
+| Component | Source (Aapka Current PC) | Destination (External Drive) |
+| :--- | :--- | :--- |
+| **Session & Auth State** | `C:\Users\<username>\AppData\Roaming\Antigravity` | `X:\AntigravityPortable\data\appdata\` |
+
+```cmd
+robocopy "C:\Users\%USERNAME%\AppData\Roaming\Antigravity" "X:\AntigravityPortable\data\appdata" /E /MT:8
+```
+
+### D. Aapke Coding Projects
 
 Apne saare active project folders ko `X:\AntigravityPortable\projects\` ke andar rakh lijiye.
 
@@ -156,7 +168,15 @@ Ab aapko do alag-alag scripts chalane ki bilkul zaroorat nahi hai. Yeh **Smart A
 setlocal enabledelayedexpansion
 title Antigravity Automatic Portable Session
 
-:: 1. Detect directories
+:: 1. Auto Self-Elevation (Asks for Administrator if not elevated)
+net session >nul 2>&1
+if %errorLevel% neq 0 (
+    echo [INFO] Requesting Administrator privileges for directory junction...
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd -ArgumentList '/c \"\"%~f0\"\"' -Verb RunAs"
+    exit /b
+)
+
+:: 2. Detect directories
 set "ROOT_DIR=%~dp0"
 set "DATA_DIR=%ROOT_DIR%data\.gemini"
 set "APPDATA_SRC=%ROOT_DIR%data\appdata"
@@ -170,7 +190,7 @@ echo =======================================================
 echo Root Path : %ROOT_DIR%
 echo.
 
-:: 2. Inject Toolchain (Git, Node) into PATH
+:: 3. Inject Toolchain (Git, Node) into PATH
 if exist "%ROOT_DIR%tools\git\cmd" (
     set "PATH=%ROOT_DIR%tools\git\cmd;%PATH%"
     echo [OK] Portable Git linked.
@@ -186,24 +206,24 @@ if exist "%ROOT_DIR%tools\git\.gitconfig" (
     echo [OK] Portable Git config linked.
 )
 
-:: 3. Quick Safety Snapshot of Brain / Transcripts
+:: 4. Clean Stale Lock Files (Prevents workspace lock issues on crash)
+if exist "%DATA_DIR%\antigravity\antigravity_state.pbtxt.lock" del /f /q "%DATA_DIR%\antigravity\antigravity_state.pbtxt.lock" 2>nul
+
+:: 5. Quick Safety Snapshot of Brain / Transcripts
 if not exist "%BACKUP_DIR%" mkdir "%BACKUP_DIR%"
 if exist "%DATA_DIR%\antigravity\brain" (
     echo [1/3] Syncing latest brain state snapshot...
     robocopy "%DATA_DIR%\antigravity\brain" "%BACKUP_DIR%\brain_snapshot" /MIR /NFL /NDL /NJH /NJS /nc /ns /np >nul
 )
 
-:: 4. Mount Memory (.gemini)
+:: 6. Mount Memory (.gemini)
 if exist "%TARGET_LINK%" (
     rmdir "%TARGET_LINK%" 2>nul
     if exist "%TARGET_LINK%" move "%TARGET_LINK%" "%USERPROFILE%\.gemini.host_backup" >nul
 )
 mklink /J "%TARGET_LINK%" "%DATA_DIR%" >nul
-if errorlevel 1 (
-    echo [WARN] Direct link failed. If prompted, please run as Administrator.
-)
 
-:: 5. Mount Login Session (AppData)
+:: 7. Mount Login Session (AppData)
 if not exist "%APPDATA_SRC%" mkdir "%APPDATA_SRC%"
 if exist "%TARGET_APPDATA%" (
     rmdir "%TARGET_APPDATA%" 2>nul
@@ -212,26 +232,35 @@ if exist "%TARGET_APPDATA%" (
 mklink /J "%TARGET_APPDATA%" "%APPDATA_SRC%" >nul
 
 echo [2/3] Memory & Session mounted successfully.
-echo [3/3] Launching Antigravity and monitoring session...
+echo [3/3] Launching Antigravity and monitoring process...
 echo.
 echo =======================================================
 echo   DO NOT CLOSE THIS CONSOLE WINDOW MANUALLY.
 echo   When you close Antigravity, this will auto-unmount!
 echo =======================================================
 
-:: 6. Locate and Launch Antigravity (Wait until user closes it)
+:: 8. Locate and Launch Antigravity
 set "APP_EXE="
 if exist "%ROOT_DIR%app\Antigravity.exe" set "APP_EXE=%ROOT_DIR%app\Antigravity.exe"
 if not defined APP_EXE if exist "%ROOT_DIR%app\antigravity.exe" set "APP_EXE=%ROOT_DIR%app\antigravity.exe"
 if not defined APP_EXE if exist "%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe" set "APP_EXE=%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe"
 
 if defined APP_EXE (
-    start /wait "" "!APP_EXE!"
+    start "" "!APP_EXE!"
 ) else (
-    start /wait "" antigravity
+    start "" antigravity
 )
 
-:: 7. AUTO-CLEANUP & UNMOUNT (Runs immediately when Antigravity closes)
+:: 9. Robust Process Monitor Loop (Electron Child-Process Proof)
+timeout /t 5 >nul
+:WAIT_LOOP
+tasklist /FI "IMAGENAME eq Antigravity.exe" 2>nul | find /I "Antigravity.exe" >nul
+if %errorLevel% equ 0 (
+    timeout /t 3 >nul
+    goto WAIT_LOOP
+)
+
+:: 10. AUTO-CLEANUP & UNMOUNT (Runs immediately when Antigravity closes)
 echo.
 echo [AUTO-CLEANUP] Antigravity closed. Detaching memory and sessions...
 
