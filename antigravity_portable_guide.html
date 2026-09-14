@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Complete Portable Master Guide | Har Ek Step Detail Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #080c14;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #1e293b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      line-height: 1.7;
+      padding: 40px 20px 120px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.12rem;
+      max-width: 72ch;
+      margin: 0 auto;
+    }
+
+    /* Navigation Quick Links */
+    .quick-nav {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .quick-nav span {
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .quick-nav a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      padding: 4px 10px;
+      background: var(--bg-surface-elevated);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .quick-nav a:hover {
+      background: var(--accent-cyan);
+      color: #000;
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-card .icon {
+      font-size: 1.6rem;
+    }
+
+    .summary-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .summary-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Section styling */
+    section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 36px;
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      background: var(--bg-surface-elevated);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    h3.subheading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    /* Code blocks */
+    .code-container {
+      background: #040711;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 18px 0 24px;
+    }
+
+    .code-header {
+      background: var(--bg-surface-elevated);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-header span.filename {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    pre {
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+
+    /* File Tree */
+    .file-tree {
+      background: #040711;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .file-tree .dir {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .file-tree .highlight {
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .file-tree .script {
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    .file-tree .comment {
+      color: var(--text-muted);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-left: 4px solid var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.05);
+      padding: 18px 24px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 22px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout.amber {
+      border-left-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .callout.rose {
+      border-left-color: var(--accent-rose);
+      background: rgba(244, 63, 94, 0.06);
+    }
+
+    .callout.purple {
+      border-left-color: var(--accent-purple);
+      background: rgba(168, 85, 247, 0.06);
+    }
+
+    .callout h4 {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .checklist li strong {
+      color: var(--text-primary);
+    }
+
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-emerald);
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    /* Button */
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-family: var(--font-main);
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-cyan);
+      color: #040711;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="badge">Master Documentation</div>
+      <h1>Antigravity & Complete Memory Portability</h1>
+      <p class="subtitle">
+        Kisi bhi system par bina installation ke Antigravity, Uski Memory (Chat History/Brain), Tools (Git/Node.js) aur Workspaces ko chalane ki complete A-to-Z Step-by-Step Guide.
+      </p>
+    </header>
+
+    <!-- Quick Navigation -->
+    <nav class="quick-nav">
+      <span>Jump to:</span>
+      <a href="#step-pre">0. NTFS & Drive Setup</a>
+      <a href="#step-1">1. Folder Structure</a>
+      <a href="#step-cloner">⚡ 1-Click Automated Cloner</a>
+      <a href="#step-2">2. Data Copy Process</a>
+      <a href="#step-3">3. Portable Tools (Node/Git)</a>
+      <a href="#step-auto">★ All-in-One Auto Wrapper</a>
+      <a href="#step-4">4. Manual Scripts (Backup)</a>
+      <a href="#step-6">6. Updates Management</a>
+      <a href="#step-7">7. Daily Workflow</a>
+      <a href="#step-8">8. Troubleshooting</a>
+      <a href="#step-9">9. Advanced Auth & Cache Isolation</a>
+      <a href="#step-usb">10. USB Auto-Run on Plug-in</a>
+    </nav>
+
+    <!-- Summary Highlights -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="icon">🧠</div>
+        <h3>Continuous Memory</h3>
+        <p>Aapki saari chat history, transcripts, thinking logs, task plans aur artifacts direct drive se chalenge.</p>
+      </div>
+      <div class="summary-card">
+        <div class="icon">🚀</div>
+        <h3>No PC Installation</h3>
+        <p>Host PC par Antigravity, Node.js ya Git pehle se install hone ki zaroorat nahi hai. Sab drive se chalega.</p>
+      </div>
+      <div class="summary-card">
+        <div class="icon">🛡️</div>
+        <h3>Crash & Update Proof</h3>
+        <p>Power cut ya sudden drive pull se bachne ke liye auto-snapshot backup aur update-safe folder separation.</p>
+      </div>
+    </div>
+
+    <!-- Step 0: Prerequisites & Drive Format -->
+    <section id="step-pre">
+      <h2><span class="step-num">0</span> Step 0: Drive Format & Letter Assignment</h2>
+      <p>External drive use karne se pehle ye do baatein pakki karein:</p>
+
+      <h3 class="subheading">A. File System Check: NTFS Zaroori Hai</h3>
+      <div class="callout rose">
+        <h4>Kyun FAT32 ya exFAT nahi chalega?</h4>
+        <p>Windows me Directory Junctions (Symlinks <code>mklink /J</code>) <strong>FAT32/exFAT drives par properly support nahi hote</strong>. Sath hi development me lakhon choti files (jaise <code>node_modules</code>) hoti hain jo FAT32 par slow aur corrupt ho sakti hain.</p>
+        <p style="margin-top: 8px;"><strong>Check karne ka tarika:</strong> <em>This PC</em> me apni drive par Right Click karein &rarr; <em>Properties</em> &rarr; <strong>File system: NTFS</strong> hona chahiye. Agar exFAT/FAT32 hai, toh apna data backup karke drive ko NTFS me format karein.</p>
+      </div>
+
+      <h3 class="subheading">B. Fixed Drive Letter (Recommended: X: ya Z:)</h3>
+      <p>Agar Computer A par drive <code>E:</code> hai aur Computer B par <code>F:</code> ban jaye, toh confusion ho sakta hai. Isliye drive ko ek persistent aakhiri letter de dein:</p>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">✓</span>
+          <div>Windows me <strong>Win + X</strong> dabayein aur <strong>Disk Management</strong> kholiye.</div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>Apni external drive partition par Right Click karein aur <strong>Change Drive Letter and Paths...</strong> chuniye.</div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>Letter ko <strong>X:</strong> (ya <strong>Z:</strong>) assign kar dein. (Hamari script dynamically bhi detect karti hai, lekin fixed letter rakhna best practice hai).</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Step 1: Directory Tree -->
+    <section id="step-1">
+      <h2><span class="step-num">1</span> Step 1: External Drive Folder Layout</h2>
+      <p>Apni external drive (Maan lijiye <code>X:</code>) ke andar ek main folder banayein <code>X:\AntigravityPortable\</code> aur uske andar yeh exact structure taiyar karein:</p>
+
+      <div class="file-tree">
+<span class="dir">X:\AntigravityPortable\</span>
+│
+├── <span class="dir">app\</span>                        <span class="comment">&lt;-- Antigravity Application (Executables & binaries)</span>
+│   ├── antigravity.exe
+│   └── ...
+│
+├── <span class="dir">data\</span>                       <span class="comment">&lt;-- Core Memory, Brain, Artifacts & Settings</span>
+│   ├── <span class="dir">.gemini\</span>                <span class="comment">&lt;-- Windows %USERPROFILE%\.gemini ka complete clone</span>
+│   │   ├── <span class="dir">antigravity\</span>
+│   │   │   ├── <span class="dir">brain\</span>          <span class="highlight">&lt;-- Saari chats, transcripts, logs, step-by-step memory</span>
+│   │   │   ├── <span class="dir">mcp\</span>            <span class="comment">&lt;-- MCP Server configurations</span>
+│   │   │   └── <span class="dir">scratch\</span>        <span class="comment">&lt;-- Temporary & scratch files</span>
+│   │   └── <span class="dir">skills\</span>             <span class="comment">&lt;-- Installed agent skills & configurations</span>
+│   ├── <span class="dir">appdata\</span>                <span class="highlight">&lt;-- Electron Session & Login State (%APPDATA%\Antigravity)</span>
+│   └── <span class="dir">backups\</span>                <span class="comment">&lt;-- Auto-snapshots (Power cut / crash safety ke liye)</span>
+│
+├── <span class="dir">tools\</span>                      <span class="highlight">&lt;-- Portable CLI Tools (Naye PC par install ki jarurat nahi)</span>
+│   ├── <span class="dir">git\</span>                    <span class="comment">&lt;-- MinGit / Portable Git for Windows</span>
+│   │   ├── <span class="dir">cmd\</span> (git.exe)
+│   │   └── .gitconfig          <span class="comment">&lt;-- Permanent Git Name & Email Identity</span>
+│   ├── <span class="dir">node\</span>                   <span class="comment">&lt;-- Standalone Node.js .zip version (node.exe, npm)</span>
+│   ├── <span class="dir">node_cache\</span>             <span class="comment">&lt;-- NPM cache on drive (C: drive fill hone se bachaye)</span>
+│   └── <span class="dir">vscode\</span>                 <span class="comment">&lt;-- Optional: VS Code Portable Edition</span>
+│
+├── <span class="dir">projects\</span>                   <span class="comment">&lt;-- Aapke coding projects / repositories</span>
+│   ├── website-project\
+│   └── app-project\
+│
+├── <span class="script">Antigravity_Auto.bat</span>        <span class="comment">&lt;-- All-in-One Auto Wrapper (Auto mount, launch & auto eject)</span>
+├── <span class="script">start_antigravity.bat</span>       <span class="comment">&lt;-- Naye PC par chalane ka 1-Click Master Launcher</span>
+├── <span class="script">eject_antigravity.bat</span>       <span class="comment">&lt;-- Kaam khatam hone par safe unmount script</span>
+└── <span class="script">setup_portable_drive.bat</span>    <span class="comment">&lt;-- 1-Click Initial Setup & Data Cloner</span>
+      </div>
+    </section>
+
+    <!-- Step Cloner: 1-Click Setup -->
+    <section id="step-cloner" style="border: 2px solid var(--accent-emerald); background: rgba(16, 185, 129, 0.03);">
+      <div style="display:inline-block; background:var(--accent-emerald); color:#040711; font-weight:800; font-size:0.75rem; padding:4px 10px; border-radius:6px; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">Superfast Setup</div>
+      <h2><span class="step-num" style="background:var(--accent-emerald); color:#040711;">⚡</span> 1-Click Automated Drive Cloner (setup_portable_drive.bat)</h2>
+      <p>
+        <strong>Aapko manually ek-ek file copy karne ki bilkul zaroorat nahi hai!</strong> Yeh script external drive ka path aapse poochti hai aur multi-threaded Robocopy se Memory (<code>.gemini</code>), AppData login session, binaries aur launcher scripts drive me deploy kar deti hai:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="filename">setup_portable_drive.bat</span>
+          <button class="btn-copy" onclick="copyCode('cloner-code')">Copy Script</button>
+        </div>
+        <pre id="cloner-code">@echo off
+setlocal enabledelayedexpansion
+title Setup Antigravity Portable Drive
+
+echo =======================================================
+echo     ANTIGRAVITY PORTABLE DRIVE SETUP & DATA CLONER
+echo =======================================================
+echo.
+
+:: 1. Ask for Target Drive
+set /p TARGET_DRIVE="Enter your external drive letter (e.g. E: or D: or X:): "
+if not defined TARGET_DRIVE (
+    echo [ERROR] No drive letter entered. Exiting.
+    pause
+    exit /b
+)
+
+set "DRV=%TARGET_DRIVE:~0,1%:"
+if not exist "%DRV%\" (
+    echo [ERROR] Drive %DRV% is not accessible or not connected.
+    pause
+    exit /b
+)
+
+set "DEST=%DRV%\AntigravityPortable"
+echo.
+echo Target Destination: %DEST%
+echo.
+
+:: 2. Create Directory Layout
+echo [1/5] Creating folder structure on %DRV%...
+mkdir "%DEST%\app" 2>nul
+mkdir "%DEST%\data\.gemini" 2>nul
+mkdir "%DEST%\data\appdata" 2>nul
+mkdir "%DEST%\data\backups" 2>nul
+mkdir "%DEST%\tools\git\cmd" 2>nul
+mkdir "%DEST%\tools\node" 2>nul
+mkdir "%DEST%\tools\node_cache" 2>nul
+mkdir "%DEST%\tools\vscode" 2>nul
+mkdir "%DEST%\projects" 2>nul
+
+:: 3. Copy Memory & Brain (.gemini)
+echo [2/5] Copying Memory, Brain & Skills (.gemini)...
+robocopy "%USERPROFILE%\.gemini" "%DEST%\data\.gemini" /E /MT:8 /XD "scratch" /NFL /NDL /NJH /NJS
+
+:: 4. Copy Session & Auth State (AppData\Roaming\Antigravity)
+echo [3/5] Copying Login State & Auth Tokens (AppData)...
+if exist "%APPDATA%\Antigravity" (
+    robocopy "%APPDATA%\Antigravity" "%DEST%\data\appdata" /E /MT:8 /NFL /NDL /NJH /NJS
+)
+
+:: 5. Copy Antigravity Application Binaries
+echo [4/5] Copying Antigravity Application Binaries...
+set "SRC_APP=%LOCALAPPDATA%\Programs\Antigravity"
+if exist "%SRC_APP%" (
+    robocopy "%SRC_APP%" "%DEST%\app" /E /MT:8 /NFL /NDL /NJH /NJS
+) else (
+    echo [WARN] Antigravity binaries not found at default location. Please copy them manually into %DEST%\app.
+)
+
+:: 6. Copy Scripts & Configurations into Root of Destination
+echo [5/5] Deploying Launcher Scripts & Configs...
+copy /Y "%~dp0Antigravity_Auto.bat" "%DEST%\Antigravity_Auto.bat" >nul
+copy /Y "%~dp0start_antigravity.bat" "%DEST%\start_antigravity.bat" >nul
+copy /Y "%~dp0eject_antigravity.bat" "%DEST%\eject_antigravity.bat" >nul
+copy /Y "%~dp0.gitconfig" "%DEST%\tools\git\.gitconfig" >nul
+copy /Y "%~dp0antigravity_portable_guide.md" "%DEST%\antigravity_portable_guide.md" >nul
+copy /Y "%~dp0antigravity_portable_guide.html" "%DEST%\antigravity_portable_guide.html" >nul
+
+echo.
+echo =======================================================
+echo   [SUCCESS] ANTIGRAVITY PORTABLE SETUP COMPLETE!
+echo =======================================================
+echo.
+echo Your portable environment is ready at:
+echo   %DEST%
+echo.
+echo On any PC, simply plug in this drive and double-click:
+echo   %DEST%\Antigravity_Auto.bat
+echo.
+pause</pre>
+      </div>
+    </section>
+
+    <!-- Step 2: Data Copy Detailed -->
+    <section id="step-2">
+      <h2><span class="step-num">2</span> Step 2: Manual Copy Alternative (Agar Script Use Na Karein)</h2>
+      <p>Apne main computer se 3 zaroori cheezein external drive me copy karni hain:</p>
+
+      <h3 class="subheading">A. Memory & Brain (Sabse Important)</h3>
+      <p>Antigravity ki saari yaadein, transcripts aur skills yahan hoti hain:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Source (Aapka Current PC)</th>
+            <th>Destination (External Drive)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>C:\Users\&lt;username&gt;\.gemini</code></td>
+            <td><code>X:\AntigravityPortable\data\.gemini</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout emerald">
+        <h4>Fast Copy Tip (PowerShell / Command Prompt):</h4>
+        <p>Agar files bohot zyada hain, toh copy paste अटक sakta hai. Fast copy ke liye Command Prompt khol kar yeh run karein:</p>
+        <code>robocopy "C:\Users\%USERNAME%\.gemini" "X:\AntigravityPortable\data\.gemini" /E /MT:8</code>
+      </div>
+
+      <h3 class="subheading">B. Antigravity Application Binaries</h3>
+      <p>Antigravity ka installed folder copy karein taaki kisi aur PC par install na karna pade:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Default Install Location</th>
+            <th>Destination (External Drive)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>C:\Users\&lt;username&gt;\AppData\Local\Programs\Antigravity</code></td>
+            <td><code>X:\AntigravityPortable\app\</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="subheading">C. Login & Session Tokens (AppData)</h3>
+      <p>Naye PC par bar-bar login karne se bachne ke liye session state copy karein:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Default Session Location</th>
+            <th>Destination (External Drive)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>C:\Users\&lt;username&gt;\AppData\Roaming\Antigravity</code></td>
+            <td><code>X:\AntigravityPortable\data\appdata\</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout emerald">
+        <p><strong>Fast Copy:</strong> <code>robocopy "C:\Users\%USERNAME%\AppData\Roaming\Antigravity" "X:\AntigravityPortable\data\appdata" /E /MT:8</code></p>
+      </div>
+
+      <h3 class="subheading">D. Aapke Coding Projects</h3>
+      <p>Apne saare active project folders ko <code>X:\AntigravityPortable\projects\</code> ke andar rakh lijiye.</p>
+    </section>
+
+    <!-- Step 3: Portable Tools -->
+    <section id="step-3">
+      <h2><span class="step-num">3</span> Step 3: Portable Tools (Node.js & Git Setup)</h2>
+      <p>
+        Jab Antigravity kisi naye PC par chalta hai aur aap usse terminal command chalwate hain (jaise <code>git status</code>, <code>npm run dev</code>), agar naye PC par Node ya Git nahi hoga toh Antigravity fail ho jayega. Isko solve karne ke liye:
+      </p>
+
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">1</span>
+          <div>
+            <strong>Portable Git Setup:</strong><br>
+            Official Git website se <em>"MinGit"</em> (BusyBox/Windows .zip version) download karein. Use extract karke <code>X:\AntigravityPortable\tools\git\</code> me daal dein (Aisa hona chahiye ki <code>tools\git\cmd\git.exe</code> maujood ho).
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">2</span>
+          <div>
+            <strong>Portable Node.js Setup:</strong><br>
+            <a href="https://nodejs.org" target="_blank" style="color:var(--accent-cyan);">Nodejs.org</a> se <em>Windows Binary (.zip)</em> version download karein. Extract karke files ko <code>X:\AntigravityPortable\tools\node\</code> me daal dein (Aisa hona chahiye ki <code>tools\node\node.exe</code> maujood ho).
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">3</span>
+          <div>
+            <strong>(Optional) VS Code Portable:</strong><br>
+            VS Code ki official site se Windows .zip version download karein, extract karein <code>X:\AntigravityPortable\tools\vscode\</code> me aur uske andar ek khali folder <code>data</code> naam se bana dein (is se VS Code portable ban jata hai).
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- All-in-One Auto Wrapper -->
+    <section id="step-auto" style="border: 2px solid var(--accent-cyan); background: rgba(56, 189, 248, 0.03);">
+      <div style="display:inline-block; background:var(--accent-cyan); color:#040711; font-weight:800; font-size:0.75rem; padding:4px 10px; border-radius:6px; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">Recommended: 100% Automatic</div>
+      <h2><span class="step-num" style="background:var(--accent-cyan); color:#040711;">★</span> All-in-One Auto Wrapper (Antigravity_Auto.bat)</h2>
+      <p>
+        Ab aapko do alag-alag scripts chalane ki bilkul zaroorat nahi hai. Yeh <strong>Smart Auto-Wrapper</strong> sab kuch automatic kar deta hai:
+      </p>
+
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">1</span>
+          <div><strong>Double Click karte hi:</strong> Portable Tools inject honge, Safety Backup banega, aur Memory + Login Session host profile me mount hokar Antigravity launch ho jayega.</div>
+        </li>
+        <li>
+          <span class="check-icon">2</span>
+          <div><strong>Background Watchdog:</strong> Script background me silent monitoring karegi jab tak aap Antigravity par kaam kar rahe hain.</div>
+        </li>
+        <li>
+          <span class="check-icon">3</span>
+          <div><strong>Auto-Eject on App Close:</strong> Jaise hi aap Antigravity window band (X) karenge, yeh script <strong>khud-ba-khud</strong> host PC se saare links safely detach kar degi aur window close ho jayegi! <em>Zero extra clicks.</em></div>
+        </li>
+      </ul>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="filename">X:\AntigravityPortable\Antigravity_Auto.bat</span>
+          <button class="btn-copy" onclick="copyCode('auto-wrapper-code')">Copy Script</button>
+        </div>
+        <pre id="auto-wrapper-code">@echo off
+setlocal enabledelayedexpansion
+title Antigravity Automatic Portable Session
+
+:: 1. Auto Self-Elevation (Asks for Administrator if not elevated)
+net session >nul 2>&1
+if %errorLevel% neq 0 (
+    echo [INFO] Requesting Administrator privileges for directory junction...
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd -ArgumentList '/c \"\"%~f0\"\"' -Verb RunAs"
+    exit /b
+)
+
+:: 2. Detect directories
+set "ROOT_DIR=%~dp0"
+set "DATA_DIR=%ROOT_DIR%data\.gemini"
+set "APPDATA_SRC=%ROOT_DIR%data\appdata"
+set "BACKUP_DIR=%ROOT_DIR%data\backups"
+set "TARGET_LINK=%USERPROFILE%\.gemini"
+set "TARGET_APPDATA=%APPDATA%\Antigravity"
+
+echo =======================================================
+echo     ANTIGRAVITY AUTOMATIC SESSION (AUTO MOUNT/UNMOUNT)
+echo =======================================================
+echo Root Path : %ROOT_DIR%
+echo.
+
+:: 3. Inject Toolchain (Git, Node) into PATH
+if exist "%ROOT_DIR%tools\git\cmd" (
+    set "PATH=%ROOT_DIR%tools\git\cmd;%PATH%"
+    echo [OK] Portable Git linked.
+)
+if exist "%ROOT_DIR%tools\node" (
+    set "PATH=%ROOT_DIR%tools\node;%PATH%"
+    echo [OK] Portable Node.js linked.
+)
+if not exist "%ROOT_DIR%tools\node_cache" mkdir "%ROOT_DIR%tools\node_cache"
+set "npm_config_cache=%ROOT_DIR%tools\node_cache"
+if exist "%ROOT_DIR%tools\git\.gitconfig" (
+    set "GIT_CONFIG_GLOBAL=%ROOT_DIR%tools\git\.gitconfig"
+    echo [OK] Portable Git config linked.
+)
+
+:: 4. Clean Stale Lock Files (Prevents workspace lock issues on crash)
+if exist "%DATA_DIR%\antigravity\antigravity_state.pbtxt.lock" del /f /q "%DATA_DIR%\antigravity\antigravity_state.pbtxt.lock" 2>nul
+
+:: 5. Quick Safety Snapshot of Brain / Transcripts
+if not exist "%BACKUP_DIR%" mkdir "%BACKUP_DIR%"
+if exist "%DATA_DIR%\antigravity\brain" (
+    echo [1/3] Syncing latest brain state snapshot...
+    robocopy "%DATA_DIR%\antigravity\brain" "%BACKUP_DIR%\brain_snapshot" /MIR /NFL /NDL /NJH /NJS /nc /ns /np >nul
+)
+
+:: 6. Mount Memory (.gemini)
+if exist "%TARGET_LINK%" (
+    rmdir "%TARGET_LINK%" 2>nul
+    if exist "%TARGET_LINK%" move "%TARGET_LINK%" "%USERPROFILE%\.gemini.host_backup" >nul
+)
+mklink /J "%TARGET_LINK%" "%DATA_DIR%" >nul
+
+:: 7. Mount Login Session (AppData)
+if not exist "%APPDATA_SRC%" mkdir "%APPDATA_SRC%"
+if exist "%TARGET_APPDATA%" (
+    rmdir "%TARGET_APPDATA%" 2>nul
+    if exist "%TARGET_APPDATA%" move "%TARGET_APPDATA%" "%APPDATA%\Antigravity.host_backup" >nul
+)
+mklink /J "%TARGET_APPDATA%" "%APPDATA_SRC%" >nul
+
+echo [2/3] Memory & Session mounted successfully.
+echo [3/3] Launching Antigravity and monitoring process...
+echo.
+echo =======================================================
+echo   DO NOT CLOSE THIS CONSOLE WINDOW MANUALLY.
+echo   When you close Antigravity, this will auto-unmount!
+echo =======================================================
+
+:: 8. Locate and Launch Antigravity
+set "APP_EXE="
+if exist "%ROOT_DIR%app\Antigravity.exe" set "APP_EXE=%ROOT_DIR%app\Antigravity.exe"
+if not defined APP_EXE if exist "%ROOT_DIR%app\antigravity.exe" set "APP_EXE=%ROOT_DIR%app\antigravity.exe"
+if not defined APP_EXE if exist "%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe" set "APP_EXE=%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe"
+
+if defined APP_EXE (
+    start "" "!APP_EXE!"
+) else (
+    start "" antigravity
+)
+
+:: 9. Robust Process Monitor Loop (Electron Child-Process Proof)
+timeout /t 5 >nul
+:WAIT_LOOP
+tasklist /FI "IMAGENAME eq Antigravity.exe" 2>nul | find /I "Antigravity.exe" >nul
+if %errorLevel% equ 0 (
+    timeout /t 3 >nul
+    goto WAIT_LOOP
+)
+
+:: 10. AUTO-CLEANUP & UNMOUNT (Runs immediately when Antigravity closes)
+echo.
+echo [AUTO-CLEANUP] Antigravity closed. Detaching memory and sessions...
+
+if exist "%TARGET_LINK%" rmdir "%TARGET_LINK%" 2>nul
+if exist "%USERPROFILE%\.gemini.host_backup" move "%USERPROFILE%\.gemini.host_backup" "%USERPROFILE%\.gemini" >nul
+
+if exist "%TARGET_APPDATA%" rmdir "%TARGET_APPDATA%" 2>nul
+if exist "%APPDATA%\Antigravity.host_backup" move "%APPDATA%\Antigravity.host_backup" "%APPDATA%\Antigravity" >nul
+
+echo [DONE] Memory safely unmounted. Safe to unplug drive!
+timeout /t 2 >nul
+exit</pre>
+      </div>
+    </section>
+
+    <!-- Step 4: Master Launcher Script -->
+    <section id="step-4">
+      <h2><span class="step-num">4</span> Step 4: Standalone Launcher Script (start_antigravity.bat)</h2>
+      <p>
+        Agar aap background watchdog ke bina Antigravity ko launch karna chahte hain aur manual unmount script (Step 5) use karna chahte hain:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="filename">X:\AntigravityPortable\start_antigravity.bat</span>
+          <button class="btn-copy" onclick="copyCode('launcher-code')">Copy Script</button>
+        </div>
+        <pre id="launcher-code">@echo off
+setlocal enabledelayedexpansion
+title Antigravity Portable Master Launcher v2
+
+:: 1. Auto-detect directories
+set "ROOT_DIR=%~dp0"
+set "DATA_DIR=%ROOT_DIR%data\.gemini"
+set "APPDATA_SRC=%ROOT_DIR%data\appdata"
+set "BACKUP_DIR=%ROOT_DIR%data\backups"
+set "TARGET_LINK=%USERPROFILE%\.gemini"
+set "TARGET_APPDATA=%APPDATA%\Antigravity"
+
+echo =======================================================
+echo        ANTIGRAVITY PORTABLE MASTER LAUNCHER (v2)
+echo =======================================================
+echo Root Drive : %ROOT_DIR%
+echo Data Path  : %DATA_DIR%
+echo.
+
+:: 2. Inject Toolchain
+if exist "%ROOT_DIR%tools\git\cmd" (
+    set "PATH=%ROOT_DIR%tools\git\cmd;%PATH%"
+    echo [OK] Portable Git injected.
+)
+if exist "%ROOT_DIR%tools\node" (
+    set "PATH=%ROOT_DIR%tools\node;%PATH%"
+    echo [OK] Portable Node.js injected.
+)
+if not exist "%ROOT_DIR%tools\node_cache" mkdir "%ROOT_DIR%tools\node_cache"
+set "npm_config_cache=%ROOT_DIR%tools\node_cache"
+
+if exist "%ROOT_DIR%tools\git\.gitconfig" (
+    set "GIT_CONFIG_GLOBAL=%ROOT_DIR%tools\git\.gitconfig"
+    echo [OK] Git User Identity linked.
+)
+
+:: 3. Quick Safety Backup
+if not exist "%BACKUP_DIR%" mkdir "%BACKUP_DIR%"
+if exist "%DATA_DIR%\antigravity\brain" (
+    echo [BACKUP] Syncing latest brain state snapshot...
+    robocopy "%DATA_DIR%\antigravity\brain" "%BACKUP_DIR%\brain_snapshot" /MIR /NFL /NDL /NJH /NJS /nc /ns /np >nul
+)
+
+:: 4. Mount Memory (.gemini)
+if exist "%TARGET_LINK%" (
+    rmdir "%TARGET_LINK%" 2>nul
+    if exist "%TARGET_LINK%" (
+        echo [INFO] Backing up host PC original .gemini folder...
+        move "%TARGET_LINK%" "%USERPROFILE%\.gemini.host_backup" >nul
+    )
+)
+echo [INFO] Linking memory (.gemini) to host profile...
+mklink /J "%TARGET_LINK%" "%DATA_DIR%" >nul
+if errorlevel 1 (
+    echo [WARN] If link failed, please Right-Click and 'Run as administrator'.
+)
+
+:: 5. Mount Login State (%APPDATA%\Antigravity)
+if not exist "%APPDATA_SRC%" mkdir "%APPDATA_SRC%"
+if exist "%TARGET_APPDATA%" (
+    rmdir "%TARGET_APPDATA%" 2>nul
+    if exist "%TARGET_APPDATA%" (
+        move "%TARGET_APPDATA%" "%APPDATA%\Antigravity.host_backup" >nul
+    )
+)
+echo [INFO] Linking login session to host profile...
+mklink /J "%TARGET_APPDATA%" "%APPDATA_SRC%" >nul
+
+echo [SUCCESS] Complete Memory & Login State Mounted!
+echo.
+
+:: 6. Locate and Launch Antigravity
+set "APP_EXE="
+if exist "%ROOT_DIR%app\Antigravity.exe" set "APP_EXE=%ROOT_DIR%app\Antigravity.exe"
+if not defined APP_EXE if exist "%ROOT_DIR%app\antigravity.exe" set "APP_EXE=%ROOT_DIR%app\antigravity.exe"
+if not defined APP_EXE if exist "%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe" set "APP_EXE=%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe"
+
+if defined APP_EXE (
+    echo Launching: !APP_EXE!
+    start "" "!APP_EXE!"
+) else (
+    echo Launching system antigravity...
+    start "" antigravity
+)
+
+echo Done. You can close this window.
+timeout /t 3 >nul
+exit</pre>
+      </div>
+    </section>
+
+    <!-- Step 5: Eject Script -->
+    <section id="step-5">
+      <h2><span class="step-num">5</span> Step 5: Safe Unmount Script (eject_antigravity.bat)</h2>
+      <p>
+        Kisi doosre ke system par kaam khatam karne ke baad drive direct bahar na kheechein. Pehle Antigravity band karein aur yeh script chalayein:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="filename">X:\AntigravityPortable\eject_antigravity.bat</span>
+          <button class="btn-copy" onclick="copyCode('eject-code')">Copy Script</button>
+        </div>
+        <pre id="eject-code">@echo off
+title Unmount Antigravity Portable v2
+set "TARGET_LINK=%USERPROFILE%\.gemini"
+set "TARGET_APPDATA=%APPDATA%\Antigravity"
+
+echo =======================================================
+echo        UNMOUNTING ANTIGRAVITY PORTABLE (v2)
+echo =======================================================
+echo.
+
+:: 1. Detach Memory (.gemini)
+if exist "%TARGET_LINK%" (
+    echo Removing .gemini junction from host...
+    rmdir "%TARGET_LINK%"
+)
+if exist "%USERPROFILE%\.gemini.host_backup" (
+    echo Restoring host's original .gemini folder...
+    move "%USERPROFILE%\.gemini.host_backup" "%USERPROFILE%\.gemini" >nul
+)
+
+:: 2. Detach Login/Session State (%APPDATA%\Antigravity)
+if exist "%TARGET_APPDATA%" (
+    echo Removing AppData junction from host...
+    rmdir "%TARGET_APPDATA%"
+)
+if exist "%APPDATA%\Antigravity.host_backup" (
+    echo Restoring host's original AppData folder...
+    move "%APPDATA%\Antigravity.host_backup" "%APPDATA%\Antigravity" >nul
+)
+
+echo.
+echo [SUCCESS] Memory and Session cleanly unmounted.
+echo You can now safely remove your external drive.
+pause</pre>
+      </div>
+
+      <div class="callout emerald">
+        <h4>Suraksha Guarantee:</h4>
+        <p>Windows me <code>rmdir</code> command jab directory junction (symlink) par chalaya jata hai, toh wo <strong>sirf shortcut link delete karta hai</strong>. Aapki external drive ki ek bhi file delete nahi hoti.</p>
+      </div>
+    </section>
+
+    <!-- Step 6: Updates Management -->
+    <section id="step-6">
+      <h2><span class="step-num">6</span> Step 6: Software & Memory Updates Kaise Honge?</h2>
+      <p>Setup ke baad updates ko lekar bilkul tension free rahein:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Kahan Save Hota Hai?</th>
+            <th>Update Hone Par Kya Hoga?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Memory, Brain & History</strong></td>
+            <td><code>data\.gemini\antigravity\brain\</code></td>
+            <td><strong>100% Automatic:</strong> Har nayi baat, naya plan, purani history realtime me direct aapki drive me save hoti hai. Kabhi khoti nahi.</td>
+          </tr>
+          <tr>
+            <td><strong>Login & Window State</strong></td>
+            <td><code>data\appdata\</code></td>
+            <td><strong>100% Automatic:</strong> Bar-bar login karne ki zaroorat nahi padegi.</td>
+          </tr>
+          <tr>
+            <td><strong>Skills & Preferences</strong></td>
+            <td><code>data\.gemini\skills\</code> & configs</td>
+            <td><strong>100% Automatic:</strong> Naye custom rules aur skills drive par hi permanent rehte hain.</td>
+          </tr>
+          <tr>
+            <td><strong>Antigravity Core Software</strong></td>
+            <td><code>app\</code> folder</td>
+            <td>Jab naya version aaye: Apne main PC par Antigravity update karke naye program folder ko drive ke <code>app\</code> folder me replace (copy-paste) kar dein.</td>
+          </tr>
+          <tr>
+            <td><strong>Node / Git Tools</strong></td>
+            <td><code>tools\</code> folder</td>
+            <td>Jab bhi saal-chhe-mahine me naya LTS version chahiye ho, zip download karke replace kar lein.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Step 7: Daily Workflow -->
+    <section id="step-7">
+      <h2><span class="step-num">7</span> Step 7: Rozana Kaam Karne Ka Routine (30 Seconds)</h2>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">1</span>
+          <div>
+            <strong>Naye PC par baithte hi:</strong> External drive plug-in karein &rarr; <code>start_antigravity.bat</code> par double-click karein.
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">2</span>
+          <div>
+            <strong>Project Kholiye:</strong> Antigravity me apna project hamesha <code>X:\AntigravityPortable\projects\&lt;your-project&gt;</code> se kholein.
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">3</span>
+          <div>
+            <strong>State Checkpoint:</strong> Kaam chhodne se 1 minute pehle Antigravity se bolein: <em>"Summarize our current work in task.md and walkthrough.md"</em>. Is se agle PC par aate hi Antigravity ko exactly pata hoga ki pichle computer par kahan chhoda tha.
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">4</span>
+          <div>
+            <strong>Unplug Flow:</strong> Antigravity band karein &rarr; <code>eject_antigravity.bat</code> run karein &rarr; Drive unplug karein.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Step 8: Troubleshooting -->
+    <section id="step-8">
+      <h2><span class="step-num">8</span> Step 8: Troubleshooting & Common Problems</h2>
+
+      <div class="callout amber">
+        <h4>Problem 1: "Access Denied" ya "Cannot create link"</h4>
+        <p><strong>Karan:</strong> Host computer par normal user ko symlink banane ki permission nahi hai.<br>
+        <strong>Nivaran:</strong> <code>start_antigravity.bat</code> par Right Click karein aur <strong>Run as administrator</strong> chuniye.</p>
+      </div>
+
+      <div class="callout purple">
+        <h4>Problem 2: "Node is not recognized" ya "Git is not recognized"</h4>
+        <p><strong>Karan:</strong> Host PC par tools nahi hain aur drive ke <code>tools\</code> folder me path galat hai.<br>
+        <strong>Nivaran:</strong> Check karein ki <code>X:\AntigravityPortable\tools\node\node.exe</code> aur <code>X:\AntigravityPortable\tools\git\cmd\git.exe</code> exact usi jagah par hain.</p>
+      </div>
+
+      <div class="callout rose">
+        <h4>Problem 3: Drive Letter badal gaya (Computer ne X ki jagah D: ya G: de diya)</h4>
+        <p><strong>Nivaran:</strong> Hamari script <code>%~dp0</code> use karti hai, isliye script khud nayi drive letter dhoondh legi! Lekin best experience ke liye <code>diskmgmt.msc</code> me jaakar drive letter wapas <strong>X:</strong> kar lijiye.</p>
+      </div>
+    </section>
+
+    <!-- Step 9: Advanced Secrets -->
+    <section id="step-9">
+      <h2><span class="step-num">9</span> Step 9: Wo 4 Secret Cheezein Jo Log Bhool Jaate Hain!</h2>
+
+      <h3 class="subheading">1. Login & Session Tokens (%APPDATA%\Antigravity)</h3>
+      <p>
+        Antigravity ek Electron GUI application hai. Uski authentication tokens, user login status aur window settings <code>%APPDATA%\Antigravity</code> me hoti hain. Agar aap ise link nahi karenge, toh har naye computer par Antigravity aapko <em>"Please Login"</em> bol sakti hai. <strong>Hamari updated Launcher v2 script ise automatically drive ke <code>data\appdata\</code> se link kar deti hai</strong>, jisse login session hamesha bana rehta hai!
+      </p>
+
+      <h3 class="subheading">2. NPM Cache Isolation (Host PC C: Drive Protection)</h3>
+      <p>
+        Jab aap terminal me <code>npm install</code> chalate hain, toh Node.js host PC ke C: drive me gigabytes ka cache store karne lagta hai. Agar host PC restricted hai, toh install fail ho jata hai. Launcher v2 script me:
+      </p>
+      <code>set "npm_config_cache=%ROOT_DIR%tools\node_cache"</code>
+      <p style="margin-top: 8px;">Is se saara package cache aapki external drive ke <code>tools\node_cache\</code> me save hota hai. Host PC par 1 byte bhi kooda nahi banta.</p>
+
+      <h3 class="subheading">3. Permanent Git Committer Identity</h3>
+      <p>
+        Naye PC par commit karne par Git error deta hai: <em>"Please tell me who you are"</em>. Isse bachne ke liye <code>X:\AntigravityPortable\tools\git\.gitconfig</code> file banayein aur usme apna naam likhein:
+      </p>
+      <div class="code-container">
+        <div class="code-header">
+          <span class="filename">X:\AntigravityPortable\tools\git\.gitconfig</span>
+        </div>
+        <pre>[user]
+    name = Aapka Naam
+    email = aapkaemail@example.com
+[core]
+    longpaths = true</pre>
+      </div>
+      <p>Script automatically <code>set "GIT_CONFIG_GLOBAL=..."</code> inject kar deti hai, jisse har computer par aapke naam se hi clean commit hoga!</p>
+
+      <h3 class="subheading">4. Windows Long Paths (> 260 Characters)</h3>
+      <p>
+        Modern web development (React, Next.js) ke <code>node_modules</code> me nested folders 260 characters se lambe ho jate hain. Upar di gayi <code>.gitconfig</code> me <code>longpaths = true</code> enable karne se files bina kisi error ke safely clone aur build hongi.
+      </p>
+    <!-- Step 10: USB Auto-Run -->
+    <section id="step-usb">
+      <h2><span class="step-num">10</span> Step 10: Drive Plug-in Karte Hi Auto-Run Kaise Karein?</h2>
+      <p>
+        Agar aap chahte hain ki aapko double click bhi na karna pade — <strong>jaise hi aap apni USB drive PC me lagayein, Antigravity khud khul jaye</strong>:
+      </p>
+
+      <h3 class="subheading">Windows Task Scheduler Method (Best for Your Daily PCs)</h3>
+      <p>Windows me security ke karan default USB autorun band hota hai, lekin apne regular PCs (Office, Home, Laptop) par aap 2 minute me yeh setup kar sakte hain:</p>
+
+      <ol style="margin-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+        <li>Windows me <strong>Task Scheduler</strong> search karke kholein.</li>
+        <li>Right side me <strong>Create Task...</strong> par click karein.</li>
+        <li><strong>General Tab:</strong> Name dein <code>AutoLaunch_Antigravity</code> aur check karein <em>"Run with highest privileges"</em>.</li>
+        <li><strong>Triggers Tab:</strong> <em>New...</em> &rarr; Begin the task: <strong>On an event</strong> chunein.
+          <ul style="margin-top:6px; margin-left:18px;">
+            <li>Log: <code>Microsoft-Windows-Partition/Diagnostic</code></li>
+            <li>Source: <code>Partition</code></li>
+            <li>Event ID: <code>1006</code> <em>(Yeh event tab trigger hota hai jab nayi volume ya USB drive connect hoti hai)</em>.</li>
+          </ul>
+        </li>
+        <li><strong>Actions Tab:</strong> <em>New...</em> &rarr; Action: <strong>Start a program</strong>.
+          <ul style="margin-top:6px; margin-left:18px;">
+            <li>Program/script: <code>cmd.exe</code></li>
+            <li>Add arguments: <code>/c if exist "X:\AntigravityPortable\Antigravity_Auto.bat" "X:\AntigravityPortable\Antigravity_Auto.bat"</code></li>
+          </ul>
+        </li>
+        <li><strong>Conditions Tab:</strong> <em>"Start the task only if the computer is on AC power"</em> ko <strong>uncheck</strong> kar dein (taaki laptop battery par bhi chale).</li>
+      </ol>
+
+      <div class="callout emerald">
+        <h4>Kamaal Ka Result:</h4>
+        <p>Jaise hi aapki drive connect hogi, Windows Task Scheduler dekhega ki kya <code>X:\AntigravityPortable\Antigravity_Auto.bat</code> maujood hai? Agar haan, toh wo bina kisi click ke Antigravity ko Auto-Mount karke screen par launch kar dega!</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Antigravity Autonomous Engineering &bull; Fully Portable Master Architecture</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function copyCode(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Script copied to clipboard!");
+      }).catch(err => {
+        console.error("Failed to copy text: ", err);
+      });
+    }
+  </script>
+</body>
+</html>

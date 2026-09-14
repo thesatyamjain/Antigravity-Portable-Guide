@@ -1,0 +1,6 @@
+[user]
+    name = Antigravity Developer
+    email = developer@antigravity.local
+[core]
+    longpaths = true
+    autocrlf = true
